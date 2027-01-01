@@ -111,3 +111,7 @@ test('A second benchmark separates competent behavior, idling and bluffing',()=>
   assert.equal(rows.idle.pass,0)
   assert.equal(rows.bluff.pass,0)
 })
+
+test('Unknown policies cannot inherit the reference score',()=>{
+  assert.throws(()=>run(sample(1),'missing'),/Unknown agent/)
+})

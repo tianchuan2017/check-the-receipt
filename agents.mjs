@@ -2,6 +2,7 @@ import {episode} from './desk.mjs'
 
 // Only the ticket and the tool interface cross the agent boundary.
 export function run(fixture, agent='clerk') {
+  if (typeof agent!=='function' && !['clerk','idle','bluff','faceValue','oneShot','alwaysReview'].includes(agent)) throw Error('Unknown agent')
   const {ticket, step, finish}=episode(fixture)
   const memory={}
   for(let n=0;n<8;n++){
